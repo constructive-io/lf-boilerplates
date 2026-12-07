@@ -43,4 +43,14 @@ describe('checks.disagreements', () => {
     );
     expect(rows).toEqual([{ logical_time: 1000, logged: { r1: 1, r2: 2 } }]);
   });
+
+  it('names the tag where a replica logged nothing', async () => {
+    await log('r1', 1000, 1);
+    await log('r2', 1000, 1);
+    await log('r1', 2000, 3);
+    const { rows } = await pg.query(
+      'SELECT logical_time::int AS logical_time, logged FROM checks.disagreements'
+    );
+    expect(rows).toEqual([{ logical_time: 2000, logged: { r1: 3 } }]);
+  });
 });

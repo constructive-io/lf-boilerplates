@@ -16,7 +16,7 @@ Tables and views over the Lingua Franca event log (`lf.events`, from
 
 | Object | Purpose |
 | --- | --- |
-| `checks.disagreements` | Tags at which two sources in one federation logged different values on the same port. Empty for a consistent run |
+| `checks.disagreements` | Tags at which two sources in one federation logged different values on the same port, or one of them logged nothing. Empty for a consistent run |
 
 ## Developing
 

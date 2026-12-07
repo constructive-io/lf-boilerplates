@@ -40,7 +40,7 @@ Commit `extensions/` after `make setup`: it pins the schema version your project
 | Path | What it is |
 | --- | --- |
 | `src/Main.lf` | A source and two replicas as separate federates, each replica logging its running sum. Replace with your own reactors |
-| `packages/checks` | pgpm module for your own tables and views over the log. Ships `checks.disagreements`: tags where replicas logged different values |
+| `packages/checks` | pgpm module for your own tables and views over the log. Ships `checks.disagreements`: tags where replicas logged different values, or one logged nothing |
 | `scripts/verify.sh` | Runs the federation and asserts on its trace |
 | `.github/workflows/ci.yml` | Runs all of the above on every push: `lfc`, the federation, pgsql-test, the schema audit |
 
