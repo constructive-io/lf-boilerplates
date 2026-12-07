@@ -1,12 +1,17 @@
 # Needs: lfc, cmake, libpq headers, pgpm, pnpm, and a Postgres reachable through the PG* variables.
-DB ?= lfdemo
+DB ?= ____repoName____
 export PGDATABASE = $(DB)
+
+LF_SCHEMA = extensions/@pgpm/lf-postgres
 
 .PHONY: setup db build run reset check verify test
 
 # Once after scaffolding: JS dependencies, the event-log schema, and the reactor that writes to it.
-setup: lf-packages/lf-postgres
+setup: lf-packages/lf-postgres $(LF_SCHEMA)
 	pnpm install
+
+# Only when missing, so a committed extensions/ stays at the version you pinned.
+$(LF_SCHEMA):
 	cd packages/checks && pgpm install @pgpm/lf-postgres
 
 lf-packages/lf-postgres:

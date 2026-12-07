@@ -93,9 +93,9 @@ jobs:
         run: npm install -g pgpm@${{ env.PGPM_VERSION }}
 
       # The event-log schema the modules build on, from npm into extensions/.
-      # A no-op once extensions/ is committed.
+      # Skipped once extensions/ is committed, so CI tests the version you pinned.
       - name: Install pgpm modules
-        run: cd packages/checks && pgpm install @pgpm/lf-postgres
+        run: test -d extensions/@pgpm/lf-postgres || (cd packages/checks && pgpm install @pgpm/lf-postgres)
 
       # Durability is irrelevant for throwaway CI databases. Disabling fsync
       # and synchronous commit avoids checkpoint I/O stalls on CI runners.
@@ -179,9 +179,9 @@ jobs:
         run: npm install -g pgpm@${{ env.PGPM_VERSION }}
 
       # The event-log schema the modules build on, from npm into extensions/.
-      # A no-op once extensions/ is committed.
+      # Skipped once extensions/ is committed, so CI tests the version you pinned.
       - name: Install pgpm modules
-        run: cd packages/checks && pgpm install @pgpm/lf-postgres
+        run: test -d extensions/@pgpm/lf-postgres || (cd packages/checks && pgpm install @pgpm/lf-postgres)
 
       - name: Tune Postgres for CI (disable durability)
         run: pgpm tune --yes
