@@ -1,0 +1,32 @@
+{
+  "name": "____repoName____-checks",
+  "version": "0.0.1",
+  "author": "____fullName____ <____email____>",
+  "description": "Checks over the Lingua Franca event log",
+  "homepage": "https://github.com/____username____/____repoName____",
+  "license": "____license____",
+  "publishConfig": {
+    "access": "public",
+    "directory": "dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/____username____/____repoName____"
+  },
+  "bugs": {
+    "url": "https://github.com/____username____/____repoName____/issues"
+  },
+  "scripts": {
+    "lint": "eslint . --fix",
+    "test": "jest",
+    "test:watch": "jest --watchAll"
+  },
+  "keywords": [],
+  "dependencies": {
+    "@pgpm/lf-postgres": "0.1.0"
+  },
+  "devDependencies": {
+    "makage": "^0.5.1",
+    "pgsql-test": "^5.9.7"
+  }
+}

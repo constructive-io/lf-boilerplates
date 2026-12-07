@@ -1,0 +1,13 @@
+[package]
+name = "____repoName____"
+version = "0.0.1"
+
+[[app]]
+name = "Main"
+main = "src/Main.lf"
+target = "C"
+platform = "Native"
+
+[app.properties]
+
+[dependencies]
