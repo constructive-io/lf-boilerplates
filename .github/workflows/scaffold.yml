@@ -1,0 +1,115 @@
+name: Scaffold, build and run
+
+# Proves that what `pgpm init workspace` produces from this branch works today,
+# end to end: it installs against the real registry, its Lingua Franca federation
+# compiles and runs against Postgres, and its trace checks, tests and audit pass.
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily: a pgpm, lf-postgres or Lingua Franca release can break a fresh scaffold with no change here.
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  scaffold:
+    name: lf workspace
+    runs-on: ubuntu-24.04
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: password
+      LF_VERSION: 0.13.0
+
+    services:
+      pg_db:
+        image: constructiveio/postgres-plus:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 17
+        run: |
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+
+      - name: Install C build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libpq-dev postgresql-client
+
+      - name: Install the Lingua Franca compiler
+        run: |
+          curl -fsSL "https://github.com/lf-lang/lingua-franca/releases/download/v${LF_VERSION}/lf-cli-${LF_VERSION}-Linux-x86_64.tar.gz" | tar -xz -C "$HOME"
+          echo "$HOME/lf-cli-${LF_VERSION}-Linux-x86_64/bin" >> "$GITHUB_PATH"
+
+      - name: Install pgpm CLI
+        run: npm install -g pgpm@latest
+
+      - name: Scaffold a project from this checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/scaffold"
+          cd "$RUNNER_TEMP/scaffold"
+          pgpm init workspace --repo "$GITHUB_WORKSPACE" \
+            --name demo --repoName demo --fullName "CI Test User" --email ci@example.com \
+            --username ci --license MIT --no-interactive
+
+      # No --config.minimum-release-age override: this is the install a new user runs.
+      - name: Set up the project
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: make setup
+
+      - name: Check supply-chain policy
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: pnpm run policy:check
+
+      - name: Deploy the schema and compile the federation
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: make db build
+
+      - name: Run the federation and verify its trace
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: make verify
+
+      - name: Seed pg and app_user
+        run: |
+          git config --global user.name "CI Test User"
+          git config --global user.email "ci@example.com"
+          pgpm admin-users bootstrap --yes
+          pgpm admin-users add --test --yes
+
+      - name: Test
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: make test
+
+      - name: Database audit
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: pnpm run audit:db

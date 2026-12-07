@@ -1,0 +1,42 @@
+/**
+ * A starting point: one source, two replicas, each a separate federate.
+ * Both replicas keep a running sum of what the source sends and log it to Postgres
+ * at the logical tag they computed it. Because the connections are timestamped,
+ * the two logs must agree at every tag; `make verify` checks that in SQL.
+ *
+ * Replace Source and Replica with your own reactors and keep the PgEventLog wiring.
+ */
+target C {
+  timeout: 5 s
+}
+
+import PgEventLog from <lf-postgres>
+
+reactor Source(period: time = 500 ms) {
+  output out: int
+  timer t(0, period)
+  state count: int = 0
+
+  reaction(t) -> out {=
+    lf_set(out, ++self->count);
+  =}
+}
+
+reactor Replica(name: string = "replica") {
+  input in: int
+  state sum: int = 0
+  log = new PgEventLog(federation="main", source=name, port="sum")
+
+  reaction(in) -> log.in {=
+    self->sum += in->value;
+    lf_set(log.in, self->sum);
+  =}
+}
+
+federated reactor {
+  s = new Source()
+  r1 = new Replica(name="r1")
+  r2 = new Replica(name="r2")
+  s.out -> r1.in
+  s.out -> r2.in
+}

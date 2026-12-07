@@ -1,0 +1,7 @@
+# checks extension
+comment = 'Checks over the Lingua Franca event log'
+default_version = '0.0.1'
+module_pathname = '$libdir/checks'
+requires = 'lf-postgres'
+relocatable = false
+superuser = false
