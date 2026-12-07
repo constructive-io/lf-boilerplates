@@ -25,6 +25,14 @@ plus a GitHub Actions workflow that does the same on every push.
 You need [`lfc`](https://www.lf-lang.org/docs/installation) 0.13+, CMake, libpq headers,
 `pnpm` 11+ and a Postgres (`pgpm docker start` starts one).
 
+## Related
+
+- [lf-postgres](https://github.com/constructive-io/lf-postgres): the event log these
+  templates use, with worked examples (bank, power grid with `maxwait`, bounded
+  unavailability) to copy from.
+- [`@pgpm/lf-postgres`](https://www.npmjs.com/package/@pgpm/lf-postgres): its schema on npm,
+  installed for you by `make setup`.
+
 ## Templates
 
 | Template | What it creates |
