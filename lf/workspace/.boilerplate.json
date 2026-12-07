@@ -36,7 +36,7 @@
   "skills": [
     {
       "source": "constructive-io/constructive",
-      "skills": ["pgpm"]
+      "skills": ["pgpm", "constructive-testing"]
     }
   ]
 }

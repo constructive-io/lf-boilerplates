@@ -83,6 +83,10 @@ jobs:
             --username ci --license MIT --no-interactive
 
       # No --config.minimum-release-age override: this is the install a new user runs.
+      - name: Check both agent skills were installed
+        working-directory: ${{ runner.temp }}/scaffold/demo
+        run: test -f .agents/skills/pgpm/SKILL.md -a -f .agents/skills/constructive-testing/SKILL.md
+
       - name: Set up the project
         working-directory: ${{ runner.temp }}/scaffold/demo
         run: make setup
