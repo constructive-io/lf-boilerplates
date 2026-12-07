@@ -35,6 +35,10 @@
   ],
   "skills": [
     {
+      "source": "constructive-io/lf-postgres",
+      "skills": ["lf-postgres"]
+    },
+    {
       "source": "constructive-io/constructive",
       "skills": ["pgpm", "constructive-testing"]
     }

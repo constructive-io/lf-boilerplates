@@ -22,10 +22,10 @@ ok 3 - replay: re-running over the existing log wrote nothing new
 
 plus a GitHub Actions workflow that does the same on every push.
 
-The project also comes with two agent skills installed under `.agents/skills/`, so an AI
-coding agent knows the tooling from the first prompt: `pgpm` (migrations) and
-`constructive-testing` (database tests with
-[pgsql-test](https://www.npmjs.com/package/pgsql-test)).
+The project also comes with three agent skills installed under `.agents/skills/`, so an AI
+coding agent knows the tooling from the first prompt: `lf-postgres` (logging a federation
+and checking it in SQL), `pgpm` (migrations) and `constructive-testing` (database tests
+with [pgsql-test](https://www.npmjs.com/package/pgsql-test)).
 
 You need [`lfc`](https://www.lf-lang.org/docs/installation) 0.13+, CMake, libpq headers,
 `pnpm` 11+ and a Postgres (`pgpm docker start` starts one).
