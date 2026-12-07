@@ -33,7 +33,7 @@ check:
 
 # The claims the federation makes, each checked against the log of a real run.
 verify:
-	./scripts/verify.sh
+	bash scripts/verify.sh
 
 test:
 	pnpm -r test

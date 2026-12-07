@@ -23,7 +23,7 @@ ok 3 - replay: re-running over the existing log wrote nothing new
 plus a GitHub Actions workflow that does the same on every push.
 
 You need [`lfc`](https://www.lf-lang.org/docs/installation) 0.13+, CMake, libpq headers,
-`pnpm` and a Postgres (`pgpm docker start` starts one).
+`pnpm` 11+ and a Postgres (`pgpm docker start` starts one).
 
 ## Templates
 

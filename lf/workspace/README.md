@@ -23,7 +23,7 @@ Lingua Franca still does all the coordination.
 ## Getting Started
 
 Needs [`lfc`](https://www.lf-lang.org/docs/installation) 0.13+, CMake, libpq headers
-(`libpq-dev` on Debian/Ubuntu), `pgpm`, `pnpm` and a Postgres reachable through the
+(`libpq-dev` on Debian/Ubuntu), `pgpm`, `pnpm` 11+ and a Postgres reachable through the
 standard `PG*` variables (`pgpm docker start && eval "$(pgpm env)"` starts one).
 
 ```sh
