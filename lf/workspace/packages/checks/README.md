@@ -52,7 +52,16 @@ The gates and the exposed surface to grade against live in the workspace's
 
 ## Credits
 
-**🛠 Built by the [Constructive](https://constructive.io) team — creators of modular Postgres tooling for secure, composable backends. If you like our work, contribute on [GitHub](https://github.com/constructive-io).**
+This module is tooling for [Lingua Franca](https://lf-lang.org), which is the work of
+Edward A. Lee's group at UC Berkeley and their collaborators in the
+[lf-lang](https://github.com/lf-lang) community. The research is theirs; see
+[lf-lang.org/research](https://www.lf-lang.org/research/) and the papers listed in
+[lf-postgres](https://github.com/constructive-io/lf-postgres#credits).
+
+The Postgres tooling ([pgpm](https://www.npmjs.com/package/pgpm),
+[pgsql-test](https://www.npmjs.com/package/pgsql-test)) is by
+[Constructive](https://constructive.io). This project is independent and is not affiliated
+with or endorsed by UC Berkeley or the Lingua Franca project.
 
 ## Disclaimer
 

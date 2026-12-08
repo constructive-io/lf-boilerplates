@@ -13,6 +13,9 @@
 
 A [Lingua Franca](https://lf-lang.org) project with a Postgres event log.
 
+Built on the research of the Lingua Franca group at UC Berkeley, led by Edward A. Lee. The
+language and the ideas are theirs; see [Credits](#credits).
+
 Reactors log what they see to Postgres through
 [`lf-postgres`](https://github.com/constructive-io/lf-postgres), keyed by Lingua Franca's
 logical tag. What the run should have guaranteed is then a SQL query, kept in a
@@ -145,7 +148,25 @@ See [Prerequisites](https://constructive.io/learn/quickstart/prerequisites) for 
 
 ## Credits
 
-**🛠 Built by the [Constructive](https://constructive.io) team — creators of modular Postgres tooling for secure, composable backends. If you like our work, contribute on [GitHub](https://github.com/constructive-io).**
+The research here is not ours. [Lingua Franca](https://lf-lang.org), the reactor model,
+logical time, federated execution and `maxwait` are the work of Edward A. Lee's group at
+UC Berkeley and their collaborators in the [lf-lang](https://github.com/lf-lang) community.
+
+The papers this builds on:
+
+- E. A. Lee, S. Bateni, S. Lin, M. Lohstroh, C. Menard, "[Quantifying and Generalizing the CAP Theorem](https://arxiv.org/abs/2109.07771)", arXiv:2109.07771, 2021.
+- E. A. Lee, R. Akella, S. Bateni, S. Lin, M. Lohstroh, C. Menard, "[Consistency vs. Availability in Distributed Cyber-Physical Systems](https://doi.org/10.1145/3609119)", ACM Transactions on Embedded Computing Systems 22(5s), 2023.
+- F. Paladino, S. Li, E. A. Lee, "[Maxwait: A Generalized Mechanism for Distributed Time-Sensitive Systems](https://arxiv.org/abs/2601.21146)", arXiv:2601.21146, 2026.
+- E. A. Lee, "[Logical Time in Actor Systems](https://ptolemy.berkeley.edu/~eal/publications/LeeTimeAghaFestschriftPreprint2025.pdf)", 2025.
+- E. A. Lee, [*Deterministic Concurrency*](https://ptolemy.berkeley.edu/~eal/books/DC/DeterministicConcurrency_Digital_09.pdf), forthcoming from ACM Press.
+
+More at [lf-lang.org/research](https://www.lf-lang.org/research/). If you publish work that
+uses Lingua Franca, please cite it as its authors ask in
+[CITATION.cff](https://github.com/lf-lang/lingua-franca/blob/master/CITATION.cff).
+
+Constructive's part is the Postgres side only: the event log, [pgpm](https://www.npmjs.com/package/pgpm)
+and [pgsql-test](https://www.npmjs.com/package/pgsql-test). This project is independent and
+is not affiliated with or endorsed by UC Berkeley or the Lingua Franca project.
 
 ## Disclaimer
 
